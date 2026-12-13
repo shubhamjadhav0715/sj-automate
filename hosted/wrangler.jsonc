@@ -9,6 +9,7 @@
     {
       "binding": "DB",
       "database_name": "sj-automate-db",
+      "database_id": "16fe0665-3d69-469b-82ed-0d609e2ad5a5",
       "migrations_dir": "drizzle"
     }
   ]
