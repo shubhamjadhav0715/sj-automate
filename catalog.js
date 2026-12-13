@@ -31,6 +31,7 @@ export const defaults = {
   Respond: {},
   Log: { label: "Result" },
   Store: {},
+  Report: {},
   Inbox: { cooldown: 0 },
   Email: { credential: "smtp", subject: "Enquiry received" },
   Sheets: { credential: "google" },
@@ -101,7 +102,7 @@ export const templates = [
   flow("Scheduled API fetcher", ["Schedule", "HTTP", "Store"]),
   flow("Daily business report", [
     ["Schedule", { cron: "0 9 * * *" }],
-    "Date",
+    "Report",
     "Inbox",
   ]),
   flow("Webhook processing", ["Webhook", "Text", "Respond"]),

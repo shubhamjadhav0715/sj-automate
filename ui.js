@@ -55,7 +55,7 @@ function modal(title, html) {
   dialog.showModal();
 }
 function landing() {
-  main.innerHTML = `<header>${logo}${space}<a href="/README.md">Docs</a> <a href="https://github.com/shubhamjadhav0715/sj-automate">GitHub</a>${btn("theme", "◐")}${btn("login", "Log in")}${btn("register", "Register")}</header>
+  main.innerHTML = `<header>${logo}${space}<a href="/README.md">Docs</a> <a href="https://github.com/shubhamjadhav0715/sj-automate">GitHub</a>${btn("theme", "◐")}${document.body.dataset.public ? "" : btn("login", "Log in") + btn("register", "Register")}</header>
 <div class="hero"><div class="tag">✦ &nbsp; VISUAL WORKFLOW STUDIO</div><h1>Automate anything.<br><em>Build without limits.</em></h1><p>Turn a customer enquiry into a saved lead, check a website or route a price alert. Connect the steps and inspect every result.</p>${btn("guest", "Try Live Demo →", "primary")}<p><small>No sign-up · Isolated one-hour workspace · Use sample data</small></p></div>
 <section><div class="box preview">${["01  Webhook", "02  Validate", "03  Store", "04  Respond"].map((s, i) => btn("peek:" + i, s)).join(" → ")}</div><p id="hint">Select a step to explore the enquiry workflow.</p>
 <div class="grid">${[
@@ -234,7 +234,7 @@ function panel() {
     )
     .join("")}
 <p>${esc({ Monitor: "Controlled targets — healthy, failing, timeout", If: "Operators >, < or =", Map: "Use $field.path to read incoming data", Text: "upper, lower or trim", Schedule: "Five fields · Asia/Kolkata", HTTP: "Public BTC or an operator-approved API_URL" }[n.type])}</p>
-<div class="row">${btn("link", link ? "Cancel link" : "Connect →", "primary")}${btn("duplicate", "Duplicate")}${btn("remove", "Remove")}</div><br>${f.edges.map(([a, b, l], i) => (a === sel || b === sel ? btn("cut:" + i, `${a} → ${b} ${l} ×`) : "")).join("")}<p>Drag to move. Choose Connect, then click a target. Click a connection above to remove it.</p>`;
+<div class="row">${btn("link", link ? "Cancel link" : "Connect →", "primary")}${btn("duplicate", "Duplicate")}${btn("remove", "Remove")}${!trigger && !["Email", "Sheets", "Store", "Inbox", "Telegram", "HTTP", "GitHub"].includes(n.type) ? btn("test", "Test with sample") : ""}</div><br>${f.edges.map(([a, b, l], i) => (a === sel || b === sel ? btn("cut:" + i, `${a} → ${b} ${l} ×`) : "")).join("")}<p>Drag to move. Choose Connect, then click a target. Click a connection above to remove it.</p>`;
   if (trigger)
     $("#input").onchange = (e) =>
       change(() => (f.input = JSON.parse(e.target.value)));
@@ -527,16 +527,33 @@ async function act(a) {
         }
       });
       break;
+    case "test": {
+      let sample = prompt("Input JSON for an isolated test", json(f.input));
+      if (!sample) break;
+      let t = flow(
+        "Step test " + n.type,
+        ["Manual", [n.type, n.c]],
+        JSON.parse(sample),
+      );
+      let result = await api("run", { f: t, key: crypto.randomUUID() });
+      let row;
+      do {
+        await new Promise((r) => setTimeout(r, 300));
+        row = await api("inspect", result);
+      } while (["queued", "running"].includes(row.state));
+      modal("Step test", report(row));
+      break;
+    }
     case "save":
       clearTimeout(auto);
       await api("save", { f });
       toast("Saved a version");
       break;
     case "run":
-      if (f.nodes[0]?.type === "Webhook") {
+      if (f.nodes.some((x) => x.type === "Webhook")) {
         modal(
           "Customer enquiry",
-          `<p>Use synthetic information. Sandbox submissions use a session-authenticated trigger.</p><input id="customer" value="${esc(f.input.name)}"><input id="email" value="${esc(f.input.email)}">${btn("submit", "Submit enquiry")}`,
+          `<p>Use synthetic information. Sandbox submissions use a session-authenticated trigger.</p><input id="customer" value="${esc(f.input?.name)}"><input id="email" value="${esc(f.input?.email)}">${btn("submit", "Submit enquiry")}`,
         );
         break;
       }

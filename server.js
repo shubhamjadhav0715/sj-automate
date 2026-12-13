@@ -35,6 +35,11 @@ setInterval(() => {
 run("UPDATE jobs SET state='interrupted' WHERE state='running'");
 function queue(u, f, key, guest) {
   layers(f, guest);
+  check(
+    f.deadline === undefined || Number.isFinite(f.deadline),
+    "Invalid deadline",
+  );
+  check(typeof f.name === "string" && f.name.length <= 70, "Invalid name");
   check(JSON.stringify(f).length <= 32000, "Flow too large");
   let prior = one("SELECT id FROM jobs WHERE u=? AND key=?", u, key);
   if (prior) return prior.id;
@@ -82,6 +87,19 @@ async function worker({ u, id: i, f, expires }) {
       f,
       async (type, c, d, s) => {
         s.throwIfAborted();
+        if (type === "Report")
+          return {
+            asOf: new Date().toISOString(),
+            pastDay: all(
+              "SELECT state,count(*) count FROM jobs WHERE u=? AND at>=? AND ms IS NOT NULL GROUP BY state",
+              u,
+              now() - 86400000,
+            ),
+            retainedRecords: one(
+              "SELECT count(*) n FROM docs WHERE k='Store' AND u=?",
+              u,
+            ).n,
+          };
         if (["Inbox", "Telegram"].includes(type) && Number(c.cooldown) > 0) {
           let key = hash(JSON.stringify([f.name, type, c.credential]));
           if (now() - (read(u, "cool", key) || 0) < c.cooldown * 1000)
@@ -182,6 +200,15 @@ const server = http.createServer(async (req, res) => {
   try {
     let path = req.url.split("?")[0],
       ip = req.socket.remoteAddress;
+    if (prod && path === "/")
+      return res
+        .writeHead(200, { "Content-Type": "text/html; charset=utf-8" })
+        .end(
+          readFileSync("index.html", "utf8").replace(
+            "<body>",
+            '<body data-public="yes">',
+          ),
+        );
     if (!prod)
       check(
         ["localhost:" + port, "127.0.0.1:" + port].includes(req.headers.host),
@@ -315,6 +342,7 @@ const server = http.createServer(async (req, res) => {
       guest = !!expires;
     if (!guest)
       run("UPDATE sessions SET until=? WHERE token=?", now() + 3600000, token);
+    check(!prod || guest);
     if (op === "logout") {
       run("DELETE FROM sessions WHERE token=?", token);
       if (guest) run("DELETE FROM users WHERE u=?", u);
@@ -403,6 +431,8 @@ const server = http.createServer(async (req, res) => {
             e.slice(0, 2).every((id) => f.nodes.some((n) => n.id === id)),
         ),
       );
+      if (op === "activate")
+        check(f.deadline === undefined || Number.isFinite(f.deadline));
       if (op === "save") {
         put(u, "flow", f.name, f);
         if (!b.auto) put(u, "version", id(), f);

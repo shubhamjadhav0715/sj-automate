@@ -19,10 +19,8 @@
     },
     {
       "id": "2",
-      "type": "Date",
-      "c": {
-        "zone": "Asia/Kolkata"
-      },
+      "type": "Report",
+      "c": {},
       "x": 245,
       "y": 108,
       "parent": 1,

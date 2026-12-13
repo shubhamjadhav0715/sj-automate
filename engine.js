@@ -125,6 +125,7 @@ function action(type, c, d, io, signal) {
     case "GitHub":
     case "Monitor":
     case "Inbox":
+    case "Report":
     case "Store":
     case "Email":
     case "Telegram":

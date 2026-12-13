@@ -100,6 +100,10 @@ export async function external(type, c, d, stop, guest, secret) {
           headers[k] = v;
         }
         if (c.credential)
+          check(
+            typeof c.credential === "string" && c.credential.startsWith("api-"),
+          );
+        if (c.credential)
           headers[c.auth === "key" ? "X-API-Key" : "Authorization"] =
             (c.auth === "key" ? "" : "Bearer ") + secret(c.credential);
       }
@@ -128,6 +132,10 @@ export async function external(type, c, d, stop, guest, secret) {
       );
     }
     check(!guest && env.ALLOW_SEND === "yes");
+    check(
+      typeof c.credential === "string" &&
+        c.credential === defaults[type].credential,
+    );
     let key = secret(c.credential);
     if (type === "Email") {
       check(env.SMTP_USER && env.TEST_TO);
