@@ -14,3 +14,26 @@ jobs:
       - run: npm test
       - run: pip install playwright && playwright install --with-deps chromium
       - run: CHROMIUM=$(python -c "from playwright.sync_api import sync_playwright;print(sync_playwright().start().chromium.executable_path)") python browser.py
+      - name: Verify approved public reads and conditional inbox
+        run: node verify-live.js
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - shell: pwsh
+        run: |
+          $env:SJ_HEADLESS='1'
+          $p=Start-Process cmd.exe -ArgumentList '/c Start-SJ-Automate.cmd' -PassThru
+          try {
+            for ($i=0;$i -lt 60;$i++) {
+              Start-Sleep 1
+              try { $page=Invoke-WebRequest http://127.0.0.1:8766/; break } catch {}
+            }
+            if ($page.Content -notmatch 'SJ Automate') { throw 'No studio' }
+            if (!(Test-Path .env)) { throw 'No configuration' }
+            Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8766/api/v1/guest -ContentType application/json -Headers @{'X-SJ'='1'} -Body '{}'
+          } finally { taskkill /PID $p.Id /T /F }
+      - run: npm test

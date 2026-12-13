@@ -10,7 +10,7 @@ if errorlevel 1 goto failed
 if not exist .env node -e "const fs=require('fs');fs.writeFileSync('.env',fs.readFileSync('.env.example','utf8').replace('VAULT_KEY=','VAULT_KEY='+require('crypto').randomBytes(32).toString('hex')),{flag:'wx'})"
 if errorlevel 1 goto failed
 echo Keep this window open for schedules. Back up data and .env together.
-start "" /b powershell -NoProfile -Command "Start-Sleep -Seconds 3; Start-Process 'http://127.0.0.1:8766/'"
+if not defined SJ_HEADLESS start "" /b powershell -NoProfile -Command "Start-Sleep -Seconds 3; Start-Process 'http://127.0.0.1:8766/'"
 call npm start
 if errorlevel 1 goto failed
 exit /b
