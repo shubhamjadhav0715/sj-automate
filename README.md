@@ -3,7 +3,7 @@
 **Automate Anything. Build Without Limits.**  
 Shubham Jadhav · [Source](https://github.com/shubhamjadhav0715/sj-automate) · [Interview & resume](INTERVIEW.md) · [Release audit](STATUS.md) · [API](openapi.json)
 
-A visual workflow builder for routing enquiries, transforming JSON and testing incident alerts. The browser draws the graph. A Node.js worker executes each step and saves results in SQLite. [Public website](https://sj-automate-studio.sincerenorth256.chatgpt.site/) · [Open a guest workspace](https://sj-automate-studio.sincerenorth256.chatgpt.site/?demo) · [Production checks](PRODUCTION.md)
+A visual workflow builder for routing enquiries, transforming JSON and testing incident alerts. The browser draws the graph. The hosted Worker executes each step and saves results in D1. [Public website](https://sj-automate.itsmeshubzz07.workers.dev/) · [Open a guest workspace](https://sj-automate.itsmeshubzz07.workers.dev/?demo) · [Production checks](PRODUCTION.md)
 
 The public edition runs on Cloudflare Workers and D1. No installation required. Runs are on demand and outbound messages are disabled. Register with a demo-only username and unique password to reopen a saved workflow after signing out. Use synthetic data only.
 

@@ -1,6 +1,6 @@
 # SJ Automate | Interview field guide
 
-**[Open the deployed studio](https://sj-automate-studio.sincerenorth256.chatgpt.site/?demo)**. Explain which edition you are showing. The public Worker runs a shared DAG engine during the request, persists snapshots in D1 and has no persistent scheduling or messaging. Queue recovery and cron are local Node features. The hosted monitor uses controlled status fixtures.
+**[Open the deployed studio](https://sj-automate.itsmeshubzz07.workers.dev/?demo)**. Explain which edition you are showing. The public Worker runs a shared DAG engine during the request, persists snapshots in D1 and has no persistent scheduling or messaging. Queue recovery and cron are local Node features. The hosted monitor uses controlled status fixtures.
 
 ## Five-minute live demo
 
@@ -84,4 +84,4 @@ https://github.com/shubhamjadhav0715/sj-automate
 Pair with **SJ InvestPro — Personal financial research dashboard**. Describe the locally verified Upstox sync and historical backfill separately. Keep private data, broker tokens and investment performance claims out of the resume.
 
 **Portfolio card**  
-SJ Automate lets you build an automation visually, run it on a real Node.js worker and inspect each step. Try a customer enquiry, conditional calculation or controlled outage. [View source and local demo instructions](https://github.com/shubhamjadhav0715/sj-automate). [Live demo](https://sj-automate-studio.sincerenorth256.chatgpt.site/?demo)
+SJ Automate lets you build an automation visually, run it on a real Node.js worker and inspect each step. Try a customer enquiry, conditional calculation or controlled outage. [View source and local demo instructions](https://github.com/shubhamjadhav0715/sj-automate). [Live demo](https://sj-automate.itsmeshubzz07.workers.dev/?demo)

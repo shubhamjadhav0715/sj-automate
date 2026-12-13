@@ -1,6 +1,6 @@
 # Hosted adapter
 
-The live deployment uses Cloudflare Workers and a D1 database named DB. The hosting service owns the project identity and migration lifecycle. Its private deployment metadata is excluded. The hosted build in this repository copies the hosting manifest only when SITES_BUILD=1 and .openai/hosting.json is provided. The published checkout copied it unconditionally. No secrets are required for demo operations.
+The public Worker sj-automate runs directly on Cloudflare at https://sj-automate.itsmeshubzz07.workers.dev/ with D1 database sj-automate-db bound as DB. The initial schema in drizzle was applied through the dashboard. The two migrations are idempotent. The independent database started fresh. The old deployment still uses its original database. To rebuild the dashboard module run node build.mjs and compare dist/server/index.js with worker.js. Wrangler uses the build output and wrangler.jsonc. No secret is needed to run the public demo.
 
 Run the adapter checks with the following commands in this folder.
 

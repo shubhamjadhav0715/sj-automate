@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
  browser=p.chromium.launch(proxy={'server':os.environ['HTTPS_PROXY']} if os.getenv('HTTPS_PROXY') else None,executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
  page=browser.new_page()
- page.goto(os.environ.get('SJ_ORIGIN','https://sj-automate-studio.sincerenorth256.chatgpt.site').rstrip('/')+'/')
+ page.goto(os.environ.get('SJ_ORIGIN','https://sj-automate.itsmeshubzz07.workers.dev').rstrip('/')+'/')
  page.get_by_text("Try Live Demo").first.wait_for()
  def post(op,data={},status=200):
   code,result=page.evaluate("""async ([op,data])=>{let res=await fetch('/api/v1/'+op,{method:'POST',headers:{'X-SJ':'1','content-type':'application/json'},body:JSON.stringify(data)});return [res.status,await res.json()]}""",[op,data])
