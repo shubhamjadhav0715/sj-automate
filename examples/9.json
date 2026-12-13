@@ -1,0 +1,55 @@
+{
+  "name": "Daily business report",
+  "input": {
+    "value": 12,
+    "name": "Asha",
+    "email": "demo@example.invalid"
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "type": "Schedule",
+      "c": {
+        "cron": "0 9 * * *"
+      },
+      "x": 40,
+      "y": 108,
+      "parent": 0,
+      "branch": ""
+    },
+    {
+      "id": "2",
+      "type": "Date",
+      "c": {
+        "zone": "Asia/Kolkata"
+      },
+      "x": 245,
+      "y": 108,
+      "parent": 1,
+      "branch": ""
+    },
+    {
+      "id": "3",
+      "type": "Inbox",
+      "c": {
+        "cooldown": 0
+      },
+      "x": 450,
+      "y": 108,
+      "parent": 2,
+      "branch": ""
+    }
+  ],
+  "edges": [
+    [
+      "1",
+      "2",
+      ""
+    ],
+    [
+      "2",
+      "3",
+      ""
+    ]
+  ]
+}

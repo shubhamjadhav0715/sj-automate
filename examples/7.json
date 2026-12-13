@@ -1,0 +1,117 @@
+{
+  "name": "Live crypto alert · inbox",
+  "input": {
+    "value": 12,
+    "name": "Asha",
+    "email": "demo@example.invalid"
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "type": "Schedule",
+      "c": {
+        "cron": "0 * * * *"
+      },
+      "x": 40,
+      "y": 108,
+      "parent": 0,
+      "branch": ""
+    },
+    {
+      "id": "2",
+      "type": "HTTP",
+      "c": {
+        "url": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
+        "method": "GET",
+        "headers": {},
+        "query": {},
+        "body": {},
+        "timeout": 4000,
+        "retries": 1,
+        "credential": "",
+        "auth": "Bearer"
+      },
+      "x": 245,
+      "y": 108,
+      "parent": 1,
+      "branch": ""
+    },
+    {
+      "id": "3",
+      "type": "Map",
+      "c": {
+        "fields": {
+          "price": "$body.data.amount",
+          "source": "$source",
+          "at": "$at"
+        }
+      },
+      "x": 450,
+      "y": 108,
+      "parent": 2,
+      "branch": ""
+    },
+    {
+      "id": "4",
+      "type": "If",
+      "c": {
+        "field": "price",
+        "op": ">",
+        "value": 50000
+      },
+      "x": 655,
+      "y": 108,
+      "parent": 3,
+      "branch": ""
+    },
+    {
+      "id": "5",
+      "type": "Inbox",
+      "c": {
+        "cooldown": 3600
+      },
+      "x": 860,
+      "y": 108,
+      "parent": 4,
+      "branch": "true"
+    },
+    {
+      "id": "6",
+      "type": "Log",
+      "c": {
+        "label": "Result"
+      },
+      "x": 860,
+      "y": 260,
+      "parent": 4,
+      "branch": "false"
+    }
+  ],
+  "edges": [
+    [
+      "1",
+      "2",
+      ""
+    ],
+    [
+      "2",
+      "3",
+      ""
+    ],
+    [
+      "3",
+      "4",
+      ""
+    ],
+    [
+      "4",
+      "5",
+      "true"
+    ],
+    [
+      "4",
+      "6",
+      "false"
+    ]
+  ]
+}

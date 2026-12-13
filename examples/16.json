@@ -1,0 +1,84 @@
+{
+  "name": "Automatic lead management",
+  "input": {
+    "value": 12,
+    "name": "Asha",
+    "email": "demo@example.invalid"
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "type": "Webhook",
+      "c": {},
+      "x": 40,
+      "y": 108,
+      "parent": 0,
+      "branch": ""
+    },
+    {
+      "id": "2",
+      "type": "Validate",
+      "c": {
+        "required": "name,email"
+      },
+      "x": 245,
+      "y": 108,
+      "parent": 1,
+      "branch": ""
+    },
+    {
+      "id": "3",
+      "type": "Store",
+      "c": {},
+      "x": 450,
+      "y": 108,
+      "parent": 2,
+      "branch": ""
+    },
+    {
+      "id": "4",
+      "type": "Sheets",
+      "c": {
+        "credential": "google"
+      },
+      "x": 655,
+      "y": 108,
+      "parent": 3,
+      "branch": ""
+    },
+    {
+      "id": "5",
+      "type": "Email",
+      "c": {
+        "credential": "smtp",
+        "subject": "Enquiry received"
+      },
+      "x": 860,
+      "y": 108,
+      "parent": 4,
+      "branch": ""
+    }
+  ],
+  "edges": [
+    [
+      "1",
+      "2",
+      ""
+    ],
+    [
+      "2",
+      "3",
+      ""
+    ],
+    [
+      "3",
+      "4",
+      ""
+    ],
+    [
+      "4",
+      "5",
+      ""
+    ]
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Conditional decision",
+  "input": {
+    "value": 12,
+    "name": "Asha",
+    "email": "demo@example.invalid"
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "type": "Manual",
+      "c": {},
+      "x": 40,
+      "y": 108,
+      "parent": 0,
+      "branch": ""
+    },
+    {
+      "id": "2",
+      "type": "If",
+      "c": {
+        "field": "value",
+        "op": ">",
+        "value": 5
+      },
+      "x": 245,
+      "y": 108,
+      "parent": 1,
+      "branch": ""
+    },
+    {
+      "id": "3",
+      "type": "Math",
+      "c": {
+        "field": "value",
+        "op": "*",
+        "by": 2
+      },
+      "x": 450,
+      "y": 108,
+      "parent": 2,
+      "branch": "true"
+    },
+    {
+      "id": "4",
+      "type": "Log",
+      "c": {
+        "label": "Result"
+      },
+      "x": 450,
+      "y": 260,
+      "parent": 2,
+      "branch": "false"
+    }
+  ],
+  "edges": [
+    [
+      "1",
+      "2",
+      ""
+    ],
+    [
+      "2",
+      "3",
+      "true"
+    ],
+    [
+      "2",
+      "4",
+      "false"
+    ]
+  ]
+}

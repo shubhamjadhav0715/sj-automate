@@ -1,0 +1,91 @@
+{
+  "name": "Website uptime monitor",
+  "input": {
+    "value": 12,
+    "name": "Asha",
+    "email": "demo@example.invalid"
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "type": "Interval",
+      "c": {
+        "minutes": 5
+      },
+      "x": 40,
+      "y": 108,
+      "parent": 0,
+      "branch": ""
+    },
+    {
+      "id": "2",
+      "type": "Monitor",
+      "c": {
+        "target": "healthy",
+        "timeout": 450,
+        "retries": 1
+      },
+      "x": 245,
+      "y": 108,
+      "parent": 1,
+      "branch": ""
+    },
+    {
+      "id": "3",
+      "type": "If",
+      "c": {
+        "field": "ok",
+        "op": "=",
+        "value": true
+      },
+      "x": 450,
+      "y": 108,
+      "parent": 2,
+      "branch": ""
+    },
+    {
+      "id": "4",
+      "type": "Log",
+      "c": {
+        "label": "Result"
+      },
+      "x": 655,
+      "y": 108,
+      "parent": 3,
+      "branch": "true"
+    },
+    {
+      "id": "5",
+      "type": "Inbox",
+      "c": {
+        "cooldown": 0
+      },
+      "x": 655,
+      "y": 260,
+      "parent": 3,
+      "branch": "false"
+    }
+  ],
+  "edges": [
+    [
+      "1",
+      "2",
+      ""
+    ],
+    [
+      "2",
+      "3",
+      ""
+    ],
+    [
+      "3",
+      "4",
+      "true"
+    ],
+    [
+      "3",
+      "5",
+      "false"
+    ]
+  ]
+}

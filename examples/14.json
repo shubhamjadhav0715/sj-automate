@@ -1,0 +1,37 @@
+{
+  "name": "Sheets automation",
+  "input": {
+    "value": 12,
+    "name": "Asha",
+    "email": "demo@example.invalid"
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "type": "Manual",
+      "c": {},
+      "x": 40,
+      "y": 108,
+      "parent": 0,
+      "branch": ""
+    },
+    {
+      "id": "2",
+      "type": "Sheets",
+      "c": {
+        "credential": "google"
+      },
+      "x": 245,
+      "y": 108,
+      "parent": 1,
+      "branch": ""
+    }
+  ],
+  "edges": [
+    [
+      "1",
+      "2",
+      ""
+    ]
+  ]
+}

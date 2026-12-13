@@ -1,0 +1,16 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: CHROMIUM=$(python -c "from playwright.sync_api import sync_playwright;print(sync_playwright().start().chromium.executable_path)") python browser.py
