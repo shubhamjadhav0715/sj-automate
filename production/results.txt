@@ -1,0 +1,13 @@
+1 Conditional decision success [('Manual', 'done', ''), ('If', 'done', ''), ('Math', 'skipped', ''), ('Log', 'done', '')]
+2 JSON transformation success [('Manual', 'done', ''), ('Text', 'done', ''), ('Map', 'done', '')]
+3 Mathematical calculation success [('Manual', 'done', ''), ('Math', 'done', ''), ('Log', 'done', '')]
+4 Public BTC price success [('Manual', 'done', ''), ('HTTP', 'done', '')]
+5 Website uptime monitor success [('Interval', 'done', ''), ('Monitor', 'done', ''), ('If', 'done', ''), ('Log', 'done', ''), ('Inbox', 'skipped', '')]
+6 Lead management · sandbox success [('Webhook', 'done', ''), ('Validate', 'done', ''), ('Store', 'done', ''), ('Respond', 'done', '')]
+7 Live crypto alert · inbox success [('Schedule', 'done', ''), ('HTTP', 'done', ''), ('Map', 'done', ''), ('If', 'done', ''), ('Inbox', 'done', ''), ('Log', 'skipped', '')]
+8 Scheduled API fetcher success [('Schedule', 'done', ''), ('HTTP', 'done', ''), ('Store', 'done', '')]
+9 Daily business report success [('Schedule', 'done', ''), ('Report', 'done', ''), ('Inbox', 'done', '')]
+10 Webhook processing success [('Webhook', 'done', ''), ('Text', 'done', ''), ('Respond', 'done', '')]
+11 Conditional alert success [('Manual', 'done', ''), ('If', 'done', ''), ('Inbox', 'done', ''), ('Log', 'skipped', '')]
+12 GitHub activity success [('Manual', 'done', ''), ('GitHub', 'done', ''), ('Inbox', 'done', '')]
+PASS all 12, rate cap, isolation and external email denial

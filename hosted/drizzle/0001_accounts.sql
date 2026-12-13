@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS members (name TEXT PRIMARY KEY, salt TEXT NOT NULL, digest TEXT NOT NULL, owner TEXT UNIQUE NOT NULL, token TEXT UNIQUE, until_ms INTEGER);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS throttle (k TEXT PRIMARY KEY, n INTEGER, until_ms INTEGER);

@@ -12,6 +12,8 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm test
+      - run: cd hosted && node build.mjs && node test.mjs
+        shell: bash
       - run: pip install playwright && playwright install --with-deps chromium
       - run: CHROMIUM=$(python -c "from playwright.sync_api import sync_playwright;print(sync_playwright().start().chromium.executable_path)") python browser.py
       - name: Verify approved public reads and conditional inbox
@@ -37,3 +39,5 @@ jobs:
             Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8766/api/v1/guest -ContentType application/json -Headers @{'X-SJ'='1'} -Body '{}'
           } finally { taskkill /PID $p.Id /T /F }
       - run: npm test
+      - run: cd hosted && node build.mjs && node test.mjs
+        shell: bash

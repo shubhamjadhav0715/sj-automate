@@ -1,6 +1,6 @@
-# Release checkpoint · 13 December 2026
+# Original local release checkpoint · 13 December 2026
 
-Local release candidate for Shubham Jadhav. See [verified CI](https://github.com/shubhamjadhav0715/sj-automate/actions/runs/49128594329) for the first complete application build. Check the latest commit’s workflow separately. Source of truth for resuming is main, including its lockfile. Use a fresh test directory. Do not import personal data or enable delivery for development.
+**Historical local audit. See [production results](PRODUCTION.md) for the newer hosted release and Windows verification.** See [verified CI](https://github.com/shubhamjadhav0715/sj-automate/actions/runs/49128594329) for the first complete application build. Check the latest commit’s workflow separately. Source of truth for resuming is main, including its lockfile. Use a fresh test directory. Do not import personal data or enable delivery for development.
 
 ## Acceptance audit
 

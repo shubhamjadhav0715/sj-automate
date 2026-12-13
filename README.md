@@ -3,13 +3,15 @@
 **Automate Anything. Build Without Limits.**  
 Shubham Jadhav · [Source](https://github.com/shubhamjadhav0715/sj-automate) · [Interview & resume](INTERVIEW.md) · [Release audit](STATUS.md) · [API](openapi.json)
 
-A visual workflow builder for routing enquiries, transforming JSON and testing incident alerts. The browser draws the graph. A Node.js worker executes each step and saves results in SQLite. Local release with an isolated guest demo. No verified hosted URL yet.
+A visual workflow builder for routing enquiries, transforming JSON and testing incident alerts. The browser draws the graph. A Node.js worker executes each step and saves results in SQLite. [Public website](https://sj-automate-studio.sincerenorth256.chatgpt.site/) · [Open a guest workspace](https://sj-automate-studio.sincerenorth256.chatgpt.site/?demo) · [Production checks](PRODUCTION.md)
+
+The public edition runs on Cloudflare Workers and D1. No installation required. Runs are on demand and outbound messages are disabled. Register with a demo-only username and unique password to reopen a saved workflow after signing out. Use synthetic data only.
 
 ![Studio showing a completed branch](desktop.png)
 
 [Landing](landing.png) · [Tablet](tablet.png) · [Mobile](mobile.png)
 
-## Run in five minutes
+## Optional local edition
 
 1. Install Node.js 24 with npm. Extract the complete release into a writable folder. Windows users can double-click **Start-SJ-Automate.cmd**. First install needs internet for npm. The launcher generates a local vault key only when .env is absent.
 2. On other systems use the commands below from the project root. The app works without a vault key except for credentials. Use a private .env and back it up separately from any shared files.
@@ -92,10 +94,10 @@ All private actions require a trusted local operator. No service credentials are
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-## Deployment and testing
+## Local server testing and alternative hosting
 
 Run npm test from a clean install. Run node bench.js for CPU-only timing. Browser tests require Python Playwright and a Chromium executable. Set CHROMIUM to its path and run python browser.py. The test creates a temporary DB and rewrites the four screenshot files.
 
-For a hosted guest-only install use a free, already authorized VM with a persistent volume. Verify account quotas first. Install Node 24, run npm ci --ignore-scripts --omit=dev, set NODE_ENV=production and start npm start under a single supervised unprivileged process with a persistent working directory. Keep port 8766 loopback-only. Proxy an HTTPS hostname to 127.0.0.1:8766 using Caddy or another TLS reverse proxy. Limit requests at the proxy, cap disk space, omit all private keys and use a fresh database. Check HTTPS, cookies, guest expiry, server restart, rate limits and a real workflow before sharing. Production mode disables registration, sign-in, activation and external hooks. Existing local databases must never be published. The root page is the guest entry point. No deployed URL has been verified.
+For a hosted guest-only install use a free, already authorized VM with a persistent volume. Verify account quotas first. Install Node 24, run npm ci --ignore-scripts --omit=dev, set NODE_ENV=production and start npm start under a single supervised unprivileged process with a persistent working directory. Keep port 8766 loopback-only. Proxy an HTTPS hostname to 127.0.0.1:8766 using Caddy or another TLS reverse proxy. Limit requests at the proxy, cap disk space, omit all private keys and use a fresh database. Check HTTPS, cookies, guest expiry, server restart, rate limits and a real workflow before sharing. Production mode disables registration, sign-in, activation and external hooks. Existing local databases must never be published. The root page is the guest entry point. The separate hosted adapter in hosted/ supports registration and does not require this VM configuration.
 
 [Render free restrictions](https://render.com/docs/free) exclude persistent disks. [Oracle Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) requires account eligibility and capacity and idle instances can be reclaimed. No VM or billing account was provisioned. Static hosting alone cannot run this worker.
