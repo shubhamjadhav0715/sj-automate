@@ -1,6 +1,6 @@
 import os,secrets
 from playwright.sync_api import sync_playwright
-base='https://sj-automate-studio.sincerenorth256.chatgpt.site/'
+base=os.environ.get('SJ_ORIGIN','https://sj-automate-studio.sincerenorth256.chatgpt.site').rstrip('/')+'/'
 with sync_playwright() as p:
  browser=p.chromium.launch(proxy={'server':os.environ['HTTPS_PROXY']} if os.getenv('HTTPS_PROXY') else None,executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
  page=browser.new_page(viewport={'width':1440,'height':950})

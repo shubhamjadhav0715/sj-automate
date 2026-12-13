@@ -1,0 +1,15 @@
+{
+  "name": "sj-automate",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {"command": "node build.mjs"},
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sj-automate-db",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}
