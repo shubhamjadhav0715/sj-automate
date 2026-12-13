@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
-    "test": "node --test"
+    "test": "node --test core.test.js system.test.js"
   },
   "dependencies": {
     "cron-parser": "^5.10.7",

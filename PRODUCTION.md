@@ -9,6 +9,7 @@ Cloudflare Workers serves the frontend and executes graphs with the same engine 
 - A fresh Chromium session reached the landing page and direct demo with no account or local app. The branch workflow converted 20 to 40 and skipped the other path. History reopened the completed run.
 - A synthetic account registered, created a Manual to Math graph in the editor, changed the multiplier to three, saved and ran it. The output was 36. After logout and a fresh login, the saved graph opened and ran again.
 - Desktop 1440 × 950, tablet 820 × 1180 and mobile 390 × 844 passed document-width checks. These are browser viewports, not physical devices.
+- A fresh 390 px direct demo session transformed a name to uppercase, downloaded workflow JSON, reset the workspace and verified an empty run history.
 - The Worker read the Coinbase BTC-USD spot endpoint and mapped the source, response amount and retrieval timestamp. The screenshot records the response at 2026-12-13T15:49:18.137Z. A separate threshold of zero exercised the internal alert inbox.
 - All 12 credential-free templates completed on the deployed server. The controlled uptime example uses a timed status fixture. The local edition also has HTTP test endpoints. GitHub activity supports the project's public Atom feed when the REST service rejects or throttles reads.
 - The thirteenth run inside a minute returned HTTP 429. A different guest could not inspect the first guest's run. Attempting an email action was rejected before delivery.
