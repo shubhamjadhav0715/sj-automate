@@ -1,0 +1,36 @@
+✔ catalog (2.492756ms)
+✔ cycle (0.810591ms)
+✔ merge skips inactive parents (2.176477ms)
+✔ parallel siblings (0.582974ms)
+✔ GET retries (151.142948ms)
+✔ email never retried (0.574552ms)
+✔ deadline (21.586775ms)
+✔ deny unauthenticated and guest writes (266.216959ms)
+✔ session ownership, idempotency, log masking (56.570943ms)
+✔ encrypted storage and alias isolation (7.818231ms)
+✔ destination policy (0.474463ms)
+✔ Conditional decision (99.738259ms)
+✔ JSON transformation (51.75338ms)
+✔ Mathematical calculation (100.270955ms)
+✔ Website uptime monitor (101.169531ms)
+✔ Lead management · sandbox (53.60491ms)
+✔ Daily business report (98.558766ms)
+✔ Webhook processing (51.281496ms)
+✔ Conditional alert (98.275657ms)
+✔ alternate branch (99.074164ms)
+✔ invalid lead (51.276918ms)
+✔ controlled fail and timeout (1394.046438ms)
+✔ aggregate array (51.059155ms)
+✔ webhook authorization and replay (100.192049ms)
+✔ cancel running step (186.404292ms)
+✔ queue and due schedule survive restart, uncertain jobs stop (1887.062447ms)
+✔ guest rate cap (15.988342ms)
+✔ controlled price mapping, condition and inbox (1.502464ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4969.108189
